@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Calendar, dateFnsLocalizer, Event } from 'react-big-calendar'
+import { Calendar, dateFnsLocalizer } from 'react-big-calendar'
 import { format, parse, startOfWeek, getDay } from 'date-fns'
 import { enUS } from 'date-fns/locale/en-US'
 import 'react-big-calendar/lib/css/react-big-calendar.css'
@@ -16,7 +16,10 @@ const localizer = dateFnsLocalizer({
   locales: { 'en-US': enUS },
 })
 
-interface CalEvent extends Event {
+interface CalEvent {
+  title: string
+  start: Date
+  end: Date
   type: 'appointment' | 'reminder'
   data: Appointment | Reminder
 }

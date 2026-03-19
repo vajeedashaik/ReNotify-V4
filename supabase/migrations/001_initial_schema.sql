@@ -1,4 +1,5 @@
 -- Enable required extensions
+create extension if not exists "pgcrypto";
 create extension if not exists "uuid-ossp";
 
 -- Enum types
@@ -30,7 +31,7 @@ create table profiles (
 
 -- Appliances
 create table appliances (
-  id uuid default uuid_generate_v4() primary key,
+  id uuid default gen_random_uuid() primary key,
   user_id uuid references profiles(id) on delete cascade not null,
   name text not null,
   brand text not null,
@@ -54,7 +55,7 @@ create table appliances (
 
 -- Bills
 create table bills (
-  id uuid default uuid_generate_v4() primary key,
+  id uuid default gen_random_uuid() primary key,
   appliance_id uuid references appliances(id) on delete cascade not null,
   user_id uuid references profiles(id) on delete cascade not null,
   image_url text not null,
@@ -67,7 +68,7 @@ create table bills (
 
 -- Service centres
 create table service_centres (
-  id uuid default uuid_generate_v4() primary key,
+  id uuid default gen_random_uuid() primary key,
   name text not null,
   brand text,
   brands text[] default '{}',
@@ -88,7 +89,7 @@ create table service_centres (
 
 -- Appointments
 create table appointments (
-  id uuid default uuid_generate_v4() primary key,
+  id uuid default gen_random_uuid() primary key,
   user_id uuid references profiles(id) on delete cascade not null,
   appliance_id uuid references appliances(id) on delete cascade not null,
   service_centre_id uuid references service_centres(id) not null,
@@ -101,7 +102,7 @@ create table appointments (
 
 -- IoT readings
 create table iot_readings (
-  id uuid default uuid_generate_v4() primary key,
+  id uuid default gen_random_uuid() primary key,
   appliance_id uuid references appliances(id) on delete cascade not null,
   user_id uuid references profiles(id) on delete cascade not null,
   timestamp timestamptz default now(),
@@ -117,7 +118,7 @@ create table iot_readings (
 
 -- Reminders
 create table reminders (
-  id uuid default uuid_generate_v4() primary key,
+  id uuid default gen_random_uuid() primary key,
   appliance_id uuid references appliances(id) on delete cascade not null,
   user_id uuid references profiles(id) on delete cascade not null,
   type reminder_type not null,
@@ -129,7 +130,7 @@ create table reminders (
 
 -- Retailer customers
 create table retailer_customers (
-  id uuid default uuid_generate_v4() primary key,
+  id uuid default gen_random_uuid() primary key,
   retailer_id uuid references profiles(id) on delete cascade not null,
   customer_name text not null,
   phone text not null,
@@ -145,7 +146,7 @@ create table retailer_customers (
 
 -- Notifications
 create table notifications (
-  id uuid default uuid_generate_v4() primary key,
+  id uuid default gen_random_uuid() primary key,
   user_id uuid references profiles(id) on delete cascade not null,
   title text not null,
   body text not null,

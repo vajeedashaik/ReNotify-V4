@@ -1,3 +1,6 @@
+-- Enable pg_cron (needed for cron.schedule)
+create extension if not exists pg_cron;
+
 -- Daily reminder job at 9 AM IST (3:30 AM UTC)
 select cron.schedule(
   'daily-reminders',

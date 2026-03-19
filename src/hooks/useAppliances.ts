@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import type { Appliance } from '../types/database.types'
+import { DEMO_APPLIANCES } from '../data/demoData'
 
 export function useAppliances() {
   const [appliances, setAppliances] = useState<Appliance[]>([])
@@ -8,11 +9,13 @@ export function useAppliances() {
 
   useEffect(() => {
     const fetch = async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('appliances')
         .select('*')
         .order('created_at', { ascending: false })
-      setAppliances((data ?? []) as Appliance[])
+      // Use real data if available, otherwise show demo data
+      const result = (data && data.length > 0) ? data as Appliance[] : DEMO_APPLIANCES as Appliance[]
+      setAppliances(result)
       setLoading(false)
     }
     fetch()

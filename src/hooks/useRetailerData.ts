@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import type { RetailerCustomer, Appointment } from '../types/database.types'
+import { DEMO_RETAILER_CUSTOMERS } from '../data/demoData'
 
 export function useRetailerData(retailerId: string) {
   const [customers, setCustomers] = useState<RetailerCustomer[]>([])
@@ -12,10 +13,14 @@ export function useRetailerData(retailerId: string) {
     if (!retailerId) return
     const fetch = async () => {
       const [customersRes, apptRes] = await Promise.all([
-        supabase.from('retailer_customers').select('*').eq('retailer_id', retailerId).limit(500),
+        supabase.from('retailer_customers').select('*').eq('retailer_id', retailerId).limit(2000),
         supabase.from('appointments').select('*').eq('user_id', retailerId).order('scheduled_at', { ascending: false }).limit(50),
       ])
-      const cust = (customersRes.data ?? []) as RetailerCustomer[]
+      // Use real data if available, else use demo dataset
+      const cust = (customersRes.data && customersRes.data.length > 0)
+        ? (customersRes.data as RetailerCustomer[])
+        : (DEMO_RETAILER_CUSTOMERS as RetailerCustomer[])
+
       setCustomers(cust)
       setAppointments((apptRes.data ?? []) as Appointment[])
       setStats({
