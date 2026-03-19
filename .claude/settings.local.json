@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp -r renotify-temp/. .)",
+      "Bash(rm -rf renotify-temp)",
+      "Bash(npm install:*)",
+      "Bash(npx tailwindcss:*)",
+      "Bash(ls \"C:/Users/kittu/OneDrive/Desktop/ReNotify \\(Investor Demo\\)/\")",
+      "Bash(ls \"C:/Users/kittu/OneDrive/Desktop/ReNotify \\(Investor Demo\\)/src/\")",
+      "Bash(ls \"C:/Users/kittu/OneDrive/Desktop/ReNotify \\(Investor Demo\\)/src/types/\")",
+      "Bash(ls \"C:/Users/kittu/OneDrive/Desktop/ReNotify \\(Investor Demo\\)/src/lib/\")",
+      "Bash(ls \"C:/Users/kittu/OneDrive/Desktop/ReNotify \\(Investor Demo\\)/src/stores/\")",
+      "Bash(ls \"C:/Users/kittu/OneDrive/Desktop/ReNotify \\(Investor Demo\\)/src/utils/\")",
+      "Bash(ls \"C:/Users/kittu/OneDrive/Desktop/ReNotify \\(Investor Demo\\)/src/hooks/\")",
+      "Bash(ls \"C:/Users/kittu/OneDrive/Desktop/ReNotify \\(Investor Demo\\)/supabase/\")",
+      "Bash(\"c:\\\\Users\\\\kittu\\\\OneDrive\\\\Desktop\\\\ReNotify \\(Investor:*)"
+    ]
+  }
+}

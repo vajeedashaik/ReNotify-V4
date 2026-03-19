@@ -1,0 +1,16 @@
+insert into service_centres (name, brand, brands, address, pincode, city, latitude, longitude, phone, rating, review_count, is_authorized) values
+('Samsung Care Plus - Anna Nagar', 'Samsung', '{"Samsung"}', '15, 4th Avenue, Anna Nagar', '600040', 'Chennai', 13.0900, 80.2050, '044-26281234', 4.6, 312, true),
+('LG Smart Service - Adyar', 'LG', '{"LG"}', '22, Gandhi Nagar, Adyar', '600020', 'Chennai', 13.0012, 80.2565, '044-24412345', 4.8, 421, true),
+('Daikin Authorized Service - Velachery', 'Daikin', '{"Daikin","Mitsubishi"}', '8, 100 Feet Road, Velachery', '600042', 'Chennai', 12.9815, 80.2180, '044-22435678', 4.5, 265, true),
+('Bosch Service Centre - T Nagar', 'Bosch', '{"Bosch","Siemens"}', '45, Usman Road, T. Nagar', '600014', 'Chennai', 13.0418, 80.2341, '044-28142345', 4.4, 198, true),
+('Cool Fix Multi-Brand - T Nagar', null, '{"Samsung","LG","Voltas","Whirlpool"}', '12, Thyagaraya Road, T. Nagar', '600017', 'Chennai', 13.0569, 80.2425, '9876543210', 4.2, 189, false),
+('ProTech Appliance Care - Mylapore', null, '{"Samsung","LG","Daikin","Bosch","IFB"}', '7, Luz Church Road, Mylapore', '600028', 'Chennai', 13.0368, 80.2676, '9944556677', 4.3, 245, false),
+('Voltas Service - Guindy', 'Voltas', '{"Voltas","Carrier"}', '34, Mount Road, Guindy', '600032', 'Chennai', 13.0067, 80.2206, '044-22352345', 4.1, 156, true),
+('IFB Authorized - Porur', 'IFB', '{"IFB"}', '23, Trunk Road, Porur', '600033', 'Chennai', 13.0359, 80.1573, '044-24751234', 4.7, 334, true),
+('Whirlpool Service - Tambaram', 'Whirlpool', '{"Whirlpool"}', '56, GST Road, Tambaram', '600044', 'Chennai', 12.9249, 80.1000, '044-22262345', 4.0, 122, true),
+('QuickFix Electronics - Nungambakkam', null, '{"Samsung","LG","Sony","Panasonic"}', '10, Khader Nawaz Khan Road, Nungambakkam', '600004', 'Chennai', 13.0569, 80.2425, '9988776655', 4.5, 289, false),
+('Haier Service - Ambattur', 'Haier', '{"Haier"}', '78, Industrial Estate, Ambattur', '600078', 'Chennai', 13.1067, 80.1734, '044-26582345', 3.9, 88, true),
+('HomeCare Services - Besant Nagar', null, '{"Daikin","Blue Star","Voltas","Hitachi"}', '5, Elliots Beach Road, Besant Nagar', '600029', 'Chennai', 13.0221, 80.2491, '9876512345', 4.6, 312, false),
+('Hitachi Service - Egmore', 'Hitachi', '{"Hitachi"}', '33, Poonamallee High Road, Egmore', '600006', 'Chennai', 13.0524, 80.2498, '044-28192345', 4.3, 167, true),
+('Blue Star Cooling - Ashok Nagar', 'Blue Star', '{"Blue Star","Carrier"}', '19, 10th Avenue, Ashok Nagar', '600061', 'Chennai', 13.0535, 80.2480, '044-24782345', 4.4, 201, true),
+('Sony Service Centre - Royapuram', 'Sony', '{"Sony"}', '44, Mint Street, Royapuram', '600010', 'Chennai', 13.0732, 80.2609, '044-25452345', 4.2, 143, true);
